@@ -1,0 +1,21 @@
+cmake_minimum_required(VERSION 4.3)
+project(OOP)
+
+add_compile_options(-fsanitize=address -static-libasan)
+add_link_options(-fsanitize=address -static-libasan)
+
+set(CMAKE_CXX_STANDARD 20)
+
+include(FetchContent)
+FetchContent_Declare(
+        GoogleTest
+        URL https://github.com/google/googletest/archive/03597a01ee50ed33e9dfd640b249b4be3799d395.zip
+)
+FetchContent_MakeAvailable(GoogleTest)
+
+enable_testing()
+include(GoogleTest)
+
+add_subdirectory(lab1)
+add_subdirectory(lab2)
+add_subdirectory(lab3)
