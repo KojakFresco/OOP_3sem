@@ -2,7 +2,7 @@
 #include <iosfwd>
 #include <cstddef>
 
-class Polynomial {
+class Polynomial final {
     friend class PolynomialTestAccessor;
 private:
     double* coeffs{};

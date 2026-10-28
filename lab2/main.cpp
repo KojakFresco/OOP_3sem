@@ -1,7 +1,6 @@
 #include <iostream>
 
 #include "polynomial.h"
-#include "iostream"
 
 int main() {
     double c1[] = {1.0, 2.0}; // 1 + 2x
