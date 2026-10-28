@@ -4,10 +4,10 @@
 #include <utility>
 
 Fraction::Fraction(int num, int den) : num_(num),
-                                           den_(den
-                                                    ? den
-                                                    : throw std::invalid_argument(
-                                                        "Denominator should not be equal to 0")) {
+                                       den_(den
+                                                ? den
+                                                : throw std::invalid_argument(
+                                                    "Denominator should not be equal to 0")) {
 }
 
 namespace {
@@ -15,6 +15,7 @@ namespace {
         if (a < b) {
             std::swap(a, b);
         }
+        if (b == 0) return -1;
         while (a % b != 0) {
             int mod = a % b;
             a = b;
@@ -32,7 +33,12 @@ Fraction Fraction::canonize() const {
     int num = std::abs(num_);
     int den = std::abs(den_);
     int gcd = _gcd(num, den);
-    Fraction canonized = Fraction(num / gcd * (is_minus ? -1 : 1), den / gcd);
+    Fraction canonized;
+    if (gcd == -1) {
+        canonized = Fraction(0, 1);
+    } else {
+        canonized = Fraction(num / gcd * (is_minus ? -1 : 1), den / gcd);
+    }
     return canonized;
 }
 
