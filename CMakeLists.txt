@@ -16,6 +16,14 @@ FetchContent_MakeAvailable(GoogleTest)
 enable_testing()
 include(GoogleTest)
 
+add_library(project_warnings INTERFACE)
+target_compile_options(project_warnings INTERFACE
+        -Wall
+        -Wextra
+        -Wpedantic
+)
+
 add_subdirectory(lab1)
 add_subdirectory(lab2)
 add_subdirectory(lab3)
+add_subdirectory(lab4)
