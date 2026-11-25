@@ -1,7 +1,7 @@
-cmake_minimum_required(VERSION 4.3)
+cmake_minimum_required(VERSION 3.20)
 project(OOP)
 
-add_compile_options(-fsanitize=address -static-libasan)
+add_compile_options(-fsanitize=address -fno-omit-frame-pointer -static-libasan)
 add_link_options(-fsanitize=address -static-libasan)
 
 set(CMAKE_CXX_STANDARD 20)
@@ -27,3 +27,4 @@ add_subdirectory(lab1)
 add_subdirectory(lab2)
 add_subdirectory(lab3)
 add_subdirectory(lab4)
+add_subdirectory(lab5)
