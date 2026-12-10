@@ -1,4 +1,9 @@
-add_executable(lab6 main.cpp)
+add_executable(lab6 main.cpp console_menu.cpp)
+target_sources(lab6 PRIVATE
+        services/delivery_service.cpp
+        services/order_service.cpp
+        services/route_service.cpp
+)
 
 set_target_properties(lab6 PROPERTIES OUTPUT_NAME "main")
 
@@ -21,5 +26,15 @@ target_sources(Models INTERFACE
             models/route.h
 )
 
-target_link_libraries(lab6 PRIVATE Models)
+target_link_libraries(Models PRIVATE project_warnings)
+target_link_libraries(lab6 PRIVATE Models project_warnings)
+
+add_executable(lab6_tests
+        tests/lab6_tests.cpp
+        services/delivery_service.cpp
+        services/order_service.cpp
+        services/route_service.cpp
+)
+target_link_libraries(lab6_tests PRIVATE Models GTest::gtest_main project_warnings)
+gtest_discover_tests(lab6_tests)
 
